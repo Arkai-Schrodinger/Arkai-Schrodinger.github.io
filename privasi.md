@@ -7,7 +7,7 @@ noindex: true
 
 # Kebijakan Privasi — Satset CPNS
 
-**Berlaku sejak:** 22 November 2026
+**Berlaku sejak:** 25 Desember 2026
 **Pengelola:** Kaisar Titoniran Akbar
 **Kontak:** kaisartitoniranakbar25@gmail.com
 
@@ -19,9 +19,11 @@ berafiliasi dengan BKN atau KemenPANRB.
 
 - **Tidak ada akun.** Anda tidak perlu mendaftar, dan tidak ada data yang dikirim ke server kami.
 - **Kemajuan belajar Anda tersimpan di perangkat Anda sendiri.** Tidak ada yang mengunggahnya.
-- **Versi di Google Play menampilkan iklan.** Iklan berasal dari Google (AdMob), dan Google
-  menerima sebagian data teknis untuk menayangkannya — rinciannya di bagian 4.
-- Tidak ada SDK analitik terpisah, tidak ada pelacakan lokasi, tidak ada akses ke kontak,
+- **Versi di Google Play menampilkan iklan.** Iklan berasal dari Google (AdMob, GMA Next-Gen SDK),
+  dan SDK itu mengumpulkan serta membagikan data teknis untuk iklan, analitik, dan pencegahan
+  kecurangan — rinciannya di bagian 4.
+- Aplikasi tidak meminta izin lokasi dan tidak mengakses GPS. SDK iklan dapat memperkirakan lokasi
+  umum perangkat dari alamat IP. Tidak ada SDK analitik terpisah, dan tidak ada akses ke kontak,
   kamera, atau mikrofon.
 
 ## 1. Data yang tersimpan di perangkat
@@ -55,7 +57,9 @@ Tidak ada data lain yang dikirim keluar perangkat.
 | Menjalankan ulang setelah ponsel dinyalakan | Menjadwalkan ulang pengingat yang sudah Anda nyalakan |
 | Getaran | Umpan balik saat menjawab, bila Anda menyalakannya |
 
-Aplikasi tidak meminta akses ke kontak, lokasi, kamera, mikrofon, foto, atau berkas Anda.
+Aplikasi tidak meminta akses ke kontak, kamera, mikrofon, foto, atau berkas Anda, dan tidak meminta
+izin lokasi (termasuk perkiraan). Aplikasi juga tidak mengakses GPS. SDK iklan dapat memperkirakan
+lokasi umum perangkat dari alamat IP; lihat bagian 4.
 
 Versi Google Play juga menyatakan izin tambahan yang dibawa oleh SDK iklan: melihat status jaringan,
 ID iklan, status dasar telepon (dipakai SDK untuk pencegahan kecurangan), menahan perangkat tetap
@@ -64,17 +68,24 @@ iklan, bukan oleh kode aplikasi, dan **tidak ada** di versi yang dipasang di lua
 
 ## 4. Iklan dan data yang diterima Google
 
-Versi Google Play menampilkan satu banner iklan dari **Google AdMob**. Untuk menayangkan dan
-mengukur iklan, SDK iklan Google dapat menerima dan membagikan:
+Versi Google Play menampilkan satu banner iklan dari **Google AdMob** dengan **GMA Next-Gen SDK**.
+Untuk menayangkan, mengukur, dan mengamankan iklan, SDK iklan Google mengumpulkan dan membagikan:
 
-- **ID perangkat dan akun** — ID iklan Android (*advertising ID*), *app set ID*;
-- **Alamat IP**;
-- **Interaksi dengan produk** — tampilan dan klik iklan, serta pembukaan aplikasi;
-- **Informasi diagnostik** — catatan kesalahan dan performa SDK.
+- **Perkiraan lokasi** — alamat IP, yang dapat dipakai untuk memperkirakan lokasi umum perangkat.
+  Aplikasi tidak meminta izin lokasi. SDK juga dapat memakai lokasi perkiraan dari Android bila
+  izin itu diberikan, dan aplikasi ini tidak memintanya.
+- **ID perangkat dan akun** — ID iklan Android (*advertising ID*), *app set ID*, dan bila ada ID
+  lain yang terkait akun yang masuk di perangkat.
+- **Interaksi dengan produk** — pembukaan aplikasi, tap, tampilan dan klik iklan, serta tayangan
+  video.
+- **Informasi diagnostik** — catatan kesalahan, performa aplikasi dan SDK, waktu peluncuran,
+  hang, serta penggunaan energi.
 
-Data tersebut dipakai untuk **periklanan, analitik, dan pencegahan kecurangan**. Data dikirim
-terenkripsi. Kami tidak menjual data Anda; pengendali data iklan tersebut adalah Google, dan
-kebijakannya ada di <https://policies.google.com/technologies/partner-sites>.
+Data tersebut dikumpulkan dan dibagikan untuk **periklanan, analitik, dan pencegahan kecurangan**.
+Semua data tersebut dikirim terenkripsi saat transit (TLS). Kami tidak menjual data Anda;
+pengendali data iklan tersebut adalah Google. Kebijakannya ada di
+<https://policies.google.com/technologies/partner-sites>, dan rincian data SDK Next-Gen ada di
+<https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure>.
 
 **Pilihan Anda:**
 
@@ -94,10 +105,10 @@ ditujukan untuk anak di bawah 13 tahun. Kami tidak dengan sengaja mengumpulkan d
 
 ## 6. Penyimpanan dan penghapusan
 
-Kami tidak menyimpan data Anda di server, karena tidak ada server. Data belajar berada di perangkat
-Anda dan dihapus saat aplikasi dihapus atau saat Anda memilih **Reset semua progres** di Pengaturan.
-Untuk data iklan, gunakan kontrol Google dan setelan ID iklan Android sebagaimana dijelaskan di
-bagian 4.
+Pengembang tidak mengoperasikan server akun dan tidak menyimpan data belajar Anda di server. Data
+belajar berada di perangkat Anda dan dihapus saat aplikasi dihapus atau saat Anda memilih **Reset
+semua progres** di Pengaturan. Untuk data iklan, gunakan kontrol Google dan setelan ID iklan Android
+sebagaimana dijelaskan di bagian 4.
 
 ## 7. Perubahan kebijakan
 
@@ -107,3 +118,4 @@ yang sama. Perubahan besar akan dicatat di keterangan pembaruan aplikasi di Goog
 ## 8. Hubungi kami
 
 Pertanyaan tentang privasi dapat dikirim ke kaisartitoniranakbar25@gmail.com.
+
